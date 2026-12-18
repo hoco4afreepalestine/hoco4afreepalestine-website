@@ -1,0 +1,17 @@
+{
+  // Cloudflare Worker that serves www.hocofreepalestine.org.
+  // Deploy: Cloudflare dashboard > Workers & Pages > Create > Import a repository,
+  // root directory "/", no build command, deploy command "npx wrangler deploy".
+  "name": "hoco4afreepalestine-website",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-12-01",
+  // Keep variables and secrets added in the Cloudflare dashboard when deploying.
+  "keep_vars": true,
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "run_worker_first": true
+  },
+  "observability": { "enabled": true }
+}
