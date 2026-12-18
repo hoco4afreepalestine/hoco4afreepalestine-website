@@ -43,3 +43,11 @@ document.querySelectorAll(".js-form").forEach(form => {
     }
   });
 });
+
+// Header over the home photo turns solid once the page scrolls.
+const hdr = document.querySelector(".site-header.over-hero");
+if (hdr) {
+  const onScroll = () => hdr.classList.toggle("scrolled", window.scrollY > 40);
+  addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+}

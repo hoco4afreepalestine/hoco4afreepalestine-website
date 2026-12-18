@@ -10,7 +10,12 @@ and the Action Network forms. Sign-ups now go to Kit (kit.com).
   description, optional kicker and lead). Edit the text there.
 - `python3 build.py` turns `content/` into finished pages in `public/`.
   No packages needed. Commit `public/` too, so Cloudflare serves it as-is.
-- `public/assets/` has the stylesheet, script, logo and the tatreez border.
+- `public/assets/` has the stylesheet, script and logo.
+- Photos: drop black-and-white-friendly photos into `public/assets/img/` as
+  `hero.jpg` (home banner, wide), `photo-rally.jpg` and `photo-community.jpg`
+  (home page side panels and Join page). Until they exist, a keffiyeh pattern
+  shows in their place. The site shows them in black and white automatically.
+- The red slogan ticker's phrases are `TICKER_ITEMS` in `build.py`.
 - `public/_redirects` keeps the old Google Sites links working
   (`/home`, `/draft-resolution`, the January 2024 rally page).
 - `src/worker.js` serves the site and two form endpoints:

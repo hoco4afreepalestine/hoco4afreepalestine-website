@@ -40,6 +40,14 @@ ICON_X = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" 
 ICON_MAIL = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm1 2.4V17h16V7.4l-8 6-8-6zM5.7 7 12 11.7 18.3 7H5.7z"/></svg>'
 
 
+TICKER_ITEMS = ["Free Palestine", "Ceasefire now", "End the siege", "Stop arming apartheid", "Free speech for Palestine"]
+TICKER = (
+    '<div class="ticker" aria-hidden="true"><div class="ticker-track">'
+    + "".join(f"<span>{t}</span><i>✦</i>" for t in TICKER_ITEMS * 4)
+    + "</div></div>\n"
+)
+
+
 def parse(path: pathlib.Path) -> dict:
     raw = path.read_text(encoding="utf-8")
     head, _, body = raw.partition("\n---\n")
@@ -53,7 +61,7 @@ def parse(path: pathlib.Path) -> dict:
 
 
 def expand(body: str) -> str:
-    return (body.replace("{{email}}", EMAIL)
+    return (body.replace("{{email}}", EMAIL).replace("{{ticker}}", TICKER)
                 .replace("{{instagram}}", INSTAGRAM)
                 .replace("{{x}}", X_URL))
 
@@ -77,7 +85,7 @@ def layout(page: dict) -> str:
             + (f'<p class="kicker">{html.escape(kicker)}</p>' if kicker else "")
             + f'<h1>{html.escape(title)}</h1>'
             + (f'<p class="lead">{html.escape(page["lead"])}</p>' if page.get("lead") else "")
-            + '</div></section>\n<div class="tatreez" aria-hidden="true"></div>\n'
+            + '</div></section>\n' + TICKER
             + f'<div class="wrap page-body">\n{body}\n</div>'
         )
     year = date.today().year
@@ -95,22 +103,22 @@ def layout(page: dict) -> str:
 <meta property="og:description" content="{html.escape(desc)}">
 <meta property="og:image" content="{SITE}/assets/img/logo.png">
 <meta property="og:url" content="{SITE}{path}">
-<meta name="theme-color" content="#141111">
+<meta name="theme-color" content="#0d0d0d">
 <link rel="icon" href="/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="/assets/style.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="site-header">
+<header class="site-header{' over-hero' if page.get('layout') == 'full' else ''}">
   <div class="wrap header-inner">
-    <a class="brand" href="/"><img src="/assets/img/logo.webp" alt="" width="48" height="48"><span>HoCo for a<br><b>Free Palestine</b></span></a>
+    <a class="brand" href="/"><img src="/assets/img/logo.webp" alt="" width="40" height="40"><span>HoCo for a Free Palestine</span></a>
     <button class="menu-toggle" aria-expanded="false" aria-controls="site-nav"><span></span><span></span><span class="sr">Menu</span></button>
     <nav id="site-nav" aria-label="Main"><ul>
 {nav}
-<li><a class="btn btn-red btn-sm" href="/join/"{" aria-current=page" if path == "/join/" else ""}>Join us</a></li>
+<li><a class="btn btn-red btn-sm" href="/join/"{" aria-current=page" if path == "/join/" else ""}>Join us ➺</a></li>
     </ul></nav>
   </div>
 </header>
@@ -121,7 +129,7 @@ def layout(page: dict) -> str:
   <div class="wrap join-inner">
     <div>
       <p class="kicker">Stay in the fight</p>
-      <h2>Get action alerts and event news.</h2>
+      <h2>Get action alerts &amp; event news</h2>
       <p>One email when it matters. No spam, unsubscribe anytime.</p>
     </div>
     <form class="inline-join js-form" data-endpoint="/api/join" novalidate>
@@ -130,16 +138,15 @@ def layout(page: dict) -> str:
       <label class="sr" for="fj-email">Email</label>
       <input id="fj-email" name="email" type="email" placeholder="Email address" autocomplete="email" required>
       <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <button class="btn btn-red" type="submit">Sign up</button>
+      <button class="btn btn-dark" type="submit">Sign up ➺</button>
       <p class="form-msg" role="status" aria-live="polite"></p>
     </form>
   </div>
 </section>
 <footer class="site-footer">
-  <div class="tatreez" aria-hidden="true"></div>
   <div class="wrap footer-grid">
     <div class="footer-brand">
-      <img src="/assets/img/logo.webp" alt="{NAME} logo" width="88" height="88">
+      <p class="footer-word">HoCo for a<br>Free Palestine</p>
       <p>A grassroots organizing hub in Howard County, Maryland, connecting neighbors, groups and communities working for a free Palestine.</p>
     </div>
     <div>
