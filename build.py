@@ -31,6 +31,8 @@ X_URL = "https://x.com/hcfreepalestine"
 
 NAV = [
     ("About", "/about/"),
+    ("Actions", "/actions/"),
+    ("Campaigns", "/campaigns/"),
     ("Events", "/events/"),
     ("Resolution", "/resolution/"),
 ]
@@ -153,6 +155,8 @@ def layout(page: dict) -> str:
       <h3>Explore</h3>
       <ul>
         <li><a href="/about/">About us</a></li>
+        <li><a href="/actions/">Our actions</a></li>
+        <li><a href="/campaigns/">Campaigns</a></li>
         <li><a href="/events/">Events</a></li>
         <li><a href="/resolution/">Draft resolution</a></li>
         <li><a href="/join/">Join us</a></li>
